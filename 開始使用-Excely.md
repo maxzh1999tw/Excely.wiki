@@ -53,4 +53,3 @@ var exporter = ExcelyExporter.FromClassList<Student>(
     });
 ```
 這會需要您有些許映射與委派的基礎概念，搭配上 `Lambda` 與 `switch 運算式`，可以非常容易的修改匯出邏輯。
-```
