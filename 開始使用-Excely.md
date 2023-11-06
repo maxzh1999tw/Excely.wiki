@@ -32,8 +32,9 @@ using var excel = exporter.ToExcel(students);
 - `propertyNamePolicy` - 決定 Property 代表的欄位名稱(表頭顯示文字)
 - `propertyOrderPolicy` - 決定 property 排列的順序
 - `customValuePolicy` - 決定欄位寫入的值
+- `shaders` - 匯出後用於調整結果的執行單元
 
-這些參數是以 Function 的方式傳入，用以決定匯出邏輯。他們都可以是 null，代表以預設行為匯出，
+Policy 結尾的參數是以 Function 的方式傳入，用以決定匯出邏輯。他們都可以是 null，代表以預設行為匯出，
 但接下來讓我們動點手腳...
 
 假設我們想讓表頭改為中文，Student.Id 隱藏不匯出，名字排在生日的後面，日期改採 `yyyy/MM/dd` 格式，則可以這樣做：
@@ -53,6 +54,17 @@ var exporter = ExcelyExporter.FromClassList<Student>(
     });
 ```
 這會需要您有些許映射與委派的基礎概念，搭配上 `Lambda` 與 `switch 運算式`，可以非常容易的修改匯出邏輯。
+
+至於 `shaders` 參數則可以傳入用於調整匯出結果的執行單元，比如可以為表頭加上篩選的 `SchemaFilterShader`、自適應儲存格大小的 `CellFittingShader` 等等。
+使用方式如下：
+```
+var exporter = ExcelyExporter.FromClassList<Student>(
+    shaders: new IShader[] {
+        new CellFittingShader(),
+        new SchemaFilterShader(3)
+    });
+```
+更多關於 Shader 的資訊，請參考[這裡]()(尚未撰寫)。
 
 ## 匯入
 匯入與匯出類似，也需要建立 Importer，讓我們同樣引用 `Excely.Workflows` 命名空間。
