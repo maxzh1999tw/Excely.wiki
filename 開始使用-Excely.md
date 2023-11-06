@@ -27,7 +27,7 @@ using var excel = exporter.ToExcel(students);
 這樣就完成了一份 Excel 的匯出。
 
 ### 更深入一點
-讓我們回頭看看 `FromClassList` 的參數：
+現在我們回頭看看 `FromClassList` 的參數：
 - `propertyShowPolicy` - 決定 Property 是否要成為匯出的欄位
 - `propertyNamePolicy` - 決定 Property 代表的欄位名稱(表頭顯示文字)
 - `propertyOrderPolicy` - 決定 property 排列的順序
