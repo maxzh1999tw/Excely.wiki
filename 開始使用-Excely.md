@@ -97,7 +97,7 @@ var importResult = importer.Import(excel.Workbook.Worksheets.First());
 參數使用方式與匯出時類似，特別要注意的是 `propertyNamePolicy` 與 `propertyIndexPolicy` 不會同時被執行，而是根據 `hasSchema` 來決定呼叫哪一個邏輯。
 
 接著來說說最複雜的 `errorHandlingPolicy` 參數，他需要傳遞5個引數，分別是  
-(錯誤儲存格座標, 正在寫入的物件, 正在解析的 Property, 儲存格中的值, 發生的錯誤)
+(`錯誤儲存格座標`, `正在寫入的物件`, `正在解析的 Property`, `儲存格中的值`, `發生的錯誤`)
 
 需要特別注意的是 `正在寫入的物件`，由於解析正進行到一半，因次物件中的資料絕對不是完整的，
 比如解析到第2個欄位時出錯，則第一個欄位對應的Property會有值，其餘欄位則為預設值。
