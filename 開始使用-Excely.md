@@ -106,7 +106,7 @@ var importResult = importer.Import(excel.Workbook.Worksheets.First());
 若回傳 true，則繼續進行下一個欄位的解析，
 否則根據 `stopWhenError`，若為 true，則中斷匯入；若為 false，則忽略這一 Row 資料，開始解析下一 Row。
 
-以下是一個將錯誤紀錄下來，並繼續匯入其他資料的範例：
+以下是一個將錯誤紀錄下來，跳過該列，並繼續匯入其他資料的範例：
 ```
 var cellErrors = new Dictionary<CellLocation, string>();
 
@@ -115,7 +115,7 @@ var importer = new XlsxImporterBuilder().BuildForClassList<Student>(
     errorHandlingPolicy: (cell, student, prop, value, ex) =>
     {
         cellErrors.Add(cell, ex.ToString());
-        return true;
+        return false;
     });
 var importResult = importer.Import(excel.Workbook.Worksheets.First());
 ```
