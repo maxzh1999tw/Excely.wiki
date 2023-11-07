@@ -66,27 +66,30 @@ var exporter = ExcelyExporter.FromClassList<Student>(
 ```
 更多關於 Shader 的資訊，請參考[這裡]()(尚未撰寫)。
 
-## 匯入(此章節已過時，待更新)
+## 匯入
 匯入與匯出類似，也需要建立 Importer，讓我們同樣引用 `Excely.Workflows` 命名空間。
-建立 Importer 較為特別，需要分為兩段進行建立，第一次指定匯入來源，第二次指定目標結構。
 ```
-var importer = new XlsxImporterBuilder().BuildForClassList<Student>();
+var importer = new XlsxImporter();
+var list = importer.ToClassList<Student>(worksheet);
 ```
-透過建立 `XlsxImporterBuilder`，我們指定匯入來源為 Xlsx 檔案，接著呼叫 `BuildForClassList<Student>` 來指名我們想將資料匯入至 `IEnumerable<Student>`。
-接著，我們將第一次匯出的 Excel 中的第一個工作表取出，用於當作匯入來源：
+
+透過建立 `XlsxImporter`，我們指定匯入來源為 Xlsx 檔案，接著呼叫 `ToClassList<Student>` 來指名我們想將資料轉換為 `IEnumerable<Student>`。
+接著，讓我們將第一次匯出的 Excel 中的第一個工作表取出，用於當作匯入來源：
+
 ```
 // 匯出為 Excel
 var exporter = ExcelyExporter.FromClassList<Student>();
 using var excel = exporter.ToExcel(students);
 
 // 匯入為 List<Student>
-var importer = new XlsxImporterBuilder().BuildForClassList<Student>();
-var importResult = importer.Import(excel.Workbook.Worksheets.First());
+var worksheet = excel.Workbook.Worksheets.First();
+var importer = new XlsxImporter();
+var list = importer.ToClassList<Student>(worksheet);
 ```
 這樣就完成了 Excel 的匯入。
 
 ### 更深入一點
-我們同樣可以發現 BuildForClassList 中有許多參數可供選擇：
+我們同樣可以發現 ToClassList 中有許多參數可供選擇：
 - `hasSchema` - 指示匯入的資料是否含有表頭。若有，則使用 `propertyNamePolicy`，否則使用 `propertyIndexPolicy`
 - `stopWhenError` - 指示當匯入發生錯誤(通常是型別不符)時是否中斷匯入過程
 - `propertyNamePolicy` - 同匯出時，定義 Property 作為標頭的名稱。(這裡沒有反過來以表頭名稱獲得 Property 的原因是希望匯入、匯出能夠共用邏輯)
@@ -110,7 +113,8 @@ var importResult = importer.Import(excel.Workbook.Worksheets.First());
 ```
 var cellErrors = new Dictionary<CellLocation, string>();
 
-var importer = new XlsxImporterBuilder().BuildForClassList<Student>(
+var importer = new XlsxImporter();
+var list = importer.ToClassList<Student>(
     stopWhenError: false,
     errorHandlingPolicy: (cell, student, prop, value, ex) =>
     {
