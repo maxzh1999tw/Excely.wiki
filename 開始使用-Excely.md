@@ -66,7 +66,7 @@ var exporter = ExcelyExporter.FromClassList<Student>(
 ```
 更多關於 Shader 的資訊，請參考[這裡]()(尚未撰寫)。
 
-## 匯入
+## 匯入(此章節已過時，待更新)
 匯入與匯出類似，也需要建立 Importer，讓我們同樣引用 `Excely.Workflows` 命名空間。
 建立 Importer 較為特別，需要分為兩段進行建立，第一次指定匯入來源，第二次指定目標結構。
 ```
