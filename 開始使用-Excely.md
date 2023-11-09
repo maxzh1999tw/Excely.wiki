@@ -59,4 +59,4 @@ var importResult = importer.ToClassList<Student>(worksheet);
 > 關於 option 參數的詳細使用方式請參考(尚未編寫)。
 
 # 進階技巧
-若您希望了解更多使用 Excely 的方式，請參考(尚未編寫)
+若您希望了解更多使用 Excely 的方式，請參考(尚未編寫)。
