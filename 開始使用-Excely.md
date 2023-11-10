@@ -26,7 +26,7 @@ using var excel = exporter.ToExcel(students);
 來創造一個可以輸入 `List<T>` 的 exporter。
 
 `ExcelyExporter` 可以幫助您創建各種輸入版本的 exporter。
-> 關於所有支援的資料結構，請參考(尚未編寫)。
+> 關於所有支援的資料結構，請參考[支援的轉換](https://github.com/maxzh1999tw/Excely/wiki/%E6%94%AF%E6%8F%B4%E7%9A%84%E8%BD%89%E6%8F%9B)。
 
 `FromClassList<T>` 有兩個參數可以輸入：
 - `options` - 此參數讓您可以自定義匯出流程的邏輯，詳細的使用方式請參考(尚未編寫)。
