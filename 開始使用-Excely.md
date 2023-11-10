@@ -29,10 +29,14 @@ using var excel = exporter.ToExcel(students);
 > 關於所有支援的資料結構，請參考(尚未編寫)。
 
 `FromClassList<T>` 有兩個參數可以輸入：
-- options - 此參數讓您可以自定義匯出流程的邏輯，詳細的使用方式請參考(尚未編寫)。
-- shaders - 此參數讓您在匯出後，能使用 shader 來依序調整匯出結果。關於 shader 的用法，請參考(尚未編寫)。
+- `options` - 此參數讓您可以自定義匯出流程的邏輯，詳細的使用方式請參考(尚未編寫)。
+- `shaders` - 此參數讓您在匯出後，能使用 shader 來依序調整匯出結果。關於 shader 的用法，請參考(尚未編寫)。
 
-`ToExcel` 則可以輸入要匯出的資料作為參數，以及定義匯出時工作表的名稱(可選)。
+`ToExcel` 則可以輸入以下參數：
+- `sourceData` - 匯入資料來源。
+- `worksheetName` - 匯出時創建的工作表名稱。
+- `startCell` - 開始匯出的座標。
+
 > `ToExcel` 實際上是 `ToWorksheet` 的包裝，若您已經有想匯出的目標 worksheet，請考慮改用 `ToWorksheet`。
 
 ## 匯入
