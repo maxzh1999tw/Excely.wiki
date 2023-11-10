@@ -56,8 +56,8 @@ var importResult = importer.ToClassList<Student>(worksheet);
 這是因為匯入來源通常都是由套件依賴版本(如本例中的 Excely.EPPlus.LGPL)提供。
 
 此處的 `new XlsxImporter()` 建構子可以輸入兩種參數：
-- startCell - 代表開始讀取來源的座標。若不填則從 worksheet 的最左上角開始讀取。 
-- endCell - 代表強制結束讀取的座標，只會讀取 startCell 到 endCell 間的內容。若不填則不設限。
+- `startCell` - 代表開始讀取來源的座標。若不填則從 worksheet 的最左上角開始讀取。 
+- `endCell` - 代表強制結束讀取的座標，只會讀取 startCell 到 endCell 間的內容。若不填則不設限。
 
 `ToClassList` 則可以輸入來源資料及自定義的轉換邏輯(可選)。
 > 關於 option 參數的詳細使用方式請參考(尚未編寫)。
