@@ -4,6 +4,7 @@
 
 # 開始使用
 以下以 EPPlus.LGPL 依賴版本，進行 Excel 匯入、匯出的示範。
+請確保您的專案參考了 Excely.EPPlus.LGPL。
 
 ## 匯出
 以下的範例展示了如何從 List<Student> 匯出為 Excel：
