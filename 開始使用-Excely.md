@@ -1,6 +1,22 @@
 # 安裝
-> 本套件尚未發布，暫時無法透過 Nuget 安裝。
-> 請下載此專案並以專案參考形式或編譯為 .dll 檔以使用本套件。
+> 此套件目前為搶鮮版
+
+若您僅使用 CSV 相關功能，請執行以下指令以下載 Excely 本體：
+```
+dotnet add package Excely --version 0.1.0-alpha
+```
+
+若您想要使用 Excel 相關功能，請根據您偏好的依賴套件選擇對應的版本：
+##### EPPlus
+```
+dotnet add package Excely.LGPL.EPPlus --version 0.1.0-alpha
+```
+
+##### ClosedXML
+```
+dotnet add package Excely.ClosedXML --version 0.1.0-alpha
+```
+
 
 # 開始使用
 以下以 EPPlus.LGPL 依賴版本，進行 Excel 匯入、匯出的示範。
