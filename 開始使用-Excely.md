@@ -7,12 +7,13 @@ dotnet add package Excely --version 0.1.0-alpha
 ```
 
 若您想要使用 Excel 相關功能，請根據您偏好的依賴套件選擇對應的版本：
-##### EPPlus
+
+**EPPlus**
 ```
 dotnet add package Excely.LGPL.EPPlus --version 0.1.0-alpha
 ```
 
-##### ClosedXML
+**ClosedXML**
 ```
 dotnet add package Excely.ClosedXML --version 0.1.0-alpha
 ```
