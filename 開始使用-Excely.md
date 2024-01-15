@@ -81,5 +81,97 @@ var importResult = importer.ToClassList<Student>(worksheet);
 `ToClassList` 則可以輸入來源資料及自定義的轉換邏輯(可選)。
 > 關於 option 參數的詳細使用方式請參考(尚未編寫)。
 
-# 進階技巧
-若您希望了解更多使用 Excely 的方式，請參考(尚未編寫)。
+# 自訂轉換邏輯
+## 自訂匯出邏輯
+接續上面的例子，若我們想使 `Student.Birthday` 以字串形式(yyyy-mm-dd)匯出，
+則需要使用 `FromClassList<T>` 的 `option` 參數，
+`options` 參數接受一個 `ClassListTableFactoryOptions<T>` 型別的物件，
+
+以下是 `ClassListTableFactoryOptions<T>` 可以設定的幾個 Property：
+- WithSchema: 決定匯出時是否帶有表頭。
+- PropertyShowPolicy: 決定 Property 是否應作為欄位匯出。
+- PropertyNamePolicy: 決定 Property 作為欄位時的名稱。
+- PropertyOrderPolicy: 決定 Property 作為欄位時的順序。
+- CustomValuePolicy: 決定資料寫入欄位時的值。
+
+此處我們先展示以 `CustomValuePolicy` 來使 `Student.Birthday` 以字串形式(yyyy-mm-dd)匯出的寫法：
+```C#
+// 延續前一章節的匯出範例...
+
+// 建立自訂轉換邏輯
+var exportOptions = new ClassListTableFactoryOptions<Student>
+{
+    CustomValuePolicy = (property, obj) => property.Name switch
+    {
+        nameof(Student.Birthday) => obj.Birthday?.ToString("yyyy-MM-dd"),
+        _ => property.GetValue(obj)
+    }
+};
+
+// 建立匯出 List<Student> 的 exporter
+var exporter = ExcelyExporter.FromClassList<Student>(options: exportOptions);
+
+// 匯出為 Excel
+using var excel = exporter.ToExcel(students);
+```
+
+`CustomValuePolicy` 是一個由 `ClassListTableFactoryOptions` 定義好的委派，
+其第一個參數代表當前正在處理的 Property，
+第二個參數為當前正在處理的來源物件(要匯出的物件)。
+在上面的範例中，我們設定了將資料寫入至 Excel 欄位時的轉換邏輯，
+當處理 `Student.Birthday` 欄位時，將寫入的值改為 yyyy-MM-dd 形式的字串，其餘欄位則維持原值。
+
+> `ClassListTableFactoryOptions` 的其他自定義參數使用方式請參考(尚未編寫)。
+
+## 自訂匯入邏輯
+接續上一章節，若我們想將帶有匯出為 yyyy-MM-dd 形式的 Excel 匯入回 IEnumerable<Student>，
+則需要使用 `ToClassList<T>` 的 `options` 參數，
+其接受一個 `ClassListTableConverterOptions<T>` 型別的物件。
+
+以下是 `ClassListTableConverterOptions<T>` 可以設定的幾個 Property：
+- WithSchema: 匯入的 Table 是否含有表頭。
+- ThrowWhenError: 當轉換發生錯誤時是否立刻擲出異常。
+- EnableAutoTypeConversion: 當寫入的值與目標型別不同時，是否自動嘗試轉換。
+- PropertyNamePolicy: 當 `WithSchema` 為 `true` 時，決定 Property 作為欄位時的名稱。
+- PropertyIndexPolicy: 當 `WithSchema` 為 `false` 時，取得 Property 出現在表頭時的位置。
+- PropertyValueSettingPolicy: 決定將值寫入至 Property 時應寫入的值。
+- ErrorHandlingPolicy: 將值輸入進物件發生錯誤時，決定錯誤處理方式。
+
+為了使 yyyy-MM-dd 形式的字串轉換回 DateTime 形式，
+我們需要設定 `PropertyValueSettingPolicy` 如下：
+```C#
+// 延續前一章節的匯入範例...
+
+// 建立自訂轉換邏輯
+var importOptions = new ClassListTableConverterOptions<Student>
+{
+    PropertyValueSettingPolicy = (property, originalValue) => property.Name switch
+    {
+        nameof(Student.Birthday) => originalValue != null ? DateTime.Parse(originalValue.ToString()) : null,
+        _ => originalValue
+    }
+};
+
+// 建立接受 worksheet 的 importer
+var importer = new XlsxImporter();
+
+// 匯入為 IEnumerable<Student>
+var importResult = importer.ToClassList<Student>(worksheet, options: importOptions);
+```
+
+`PropertyValueSettingPolicy` 是一個由 `ClassListTableConverterOptions` 定義好的委派，
+其第一個參數代表當前正在處理的 Property，
+第二個參數為從資料來源讀取到的值。
+在上面的範例中，我們設定了讀取 Excel 內容時的轉換邏輯，
+當處理 `Student.Birthday` 欄位時，將讀取到的 yyyy-MM-dd 形式字串轉換為 DateTime，其餘欄位則維持原值。
+
+順帶再介紹 `ClassListTableConverterOptions` 另一個參數 `EnableAutoTypeConversion`，
+當此參數為 `true` 時，會自動嘗試將來源值轉型為目標型別，
+其轉換方式是先嘗試使用 TypeConverter，若該型別沒有對應的 TypeConverter，
+或是 TypeConverter 轉換失敗時，則嘗試使用強制轉型。
+有了這個方便的參數，其實不需要大費周章的自行撰寫 format string 到 DateTime 的轉換。
+
+> 自動轉型的過程效率較低，當需要轉型的欄位較多或追求效能表現時，請考慮停用自動轉型，並自己撰寫對應邏輯。
+
+> `ClassListTableConverterOptions` 的其他自定義參數使用方式請參考(尚未編寫)。
+
