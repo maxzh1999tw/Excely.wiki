@@ -57,7 +57,7 @@ using var excel = exporter.ToExcel(students);
 
 ## 匯入
 以下的範例展示了如何從 worksheet 匯入為 List<Student>：
-```
+```C#
 // 接續匯出章節匯出的檔案
 var worksheet = excel.Workbook.Worksheets.First();
 
