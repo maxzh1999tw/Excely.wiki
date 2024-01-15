@@ -23,11 +23,7 @@ dotnet add package Excely.ClosedXML --version 0.1.0-alpha
 
 ## 匯出
 以下的範例展示了如何從 List<T> 匯出為 Excel：
-```
-// usings
-using Excely.Workflows;
-using Excely.ClosedXML.Workflows;
-
+```C#
 // 創建物件列表
 var students = new List<Student>()
 {
