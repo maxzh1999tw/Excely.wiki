@@ -80,7 +80,7 @@ var importResult = importer.ToClassList<Student>(worksheet);
 - `endCell` - 代表強制結束讀取的座標，只會讀取 startCell 到 endCell 間的內容。若不填則不設限。
 
 `ToClassList` 則可以輸入來源資料及自定義的轉換邏輯(可選)。
-> 關於 option 參數的詳細使用方式請參考(尚未編寫)。
+> 關於 option 參數的詳細使用方式請參考[自訂轉換邏輯](#自訂轉換邏輯)。
 
 # 自訂轉換邏輯
 ## 自訂匯出邏輯
