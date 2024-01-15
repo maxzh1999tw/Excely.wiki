@@ -17,14 +17,17 @@ dotnet add package Excely.LGPL.EPPlus --version 0.1.0-alpha
 dotnet add package Excely.ClosedXML --version 0.1.0-alpha
 ```
 
-
 # 開始使用
 以下以 EPPlus.LGPL 依賴版本，進行 Excel 匯入、匯出的示範。
 
 ## 匯出
-以下的範例展示了如何從 List<Student> 匯出為 Excel：
+以下的範例展示了如何從 List<T> 匯出為 Excel：
 ```
-// 創建列表
+// usings
+using Excely.Workflows;
+using Excely.ClosedXML.Workflows;
+
+// 創建物件列表
 var students = new List<Student>()
 {
     new Student(id: 0, name: "Test1", birthday: DateTime.Now),
@@ -41,8 +44,8 @@ using var excel = exporter.ToExcel(students);
 可以看到我們首先呼叫靜態類別 `ExcelyExporter` 中的 `FromClassList<T>` 方法，
 來創造一個可以輸入 `List<T>` 的 exporter。
 
-`ExcelyExporter` 可以幫助您創建各種輸入版本的 exporter。
-> 關於所有支援的資料結構，請參考[支援的轉換](https://github.com/maxzh1999tw/Excely/wiki/%E6%94%AF%E6%8F%B4%E7%9A%84%E8%BD%89%E6%8F%9B)。
+`ExcelyExporter` 可以幫助您創建各種輸入版本的 exporter，
+例如 `FromDictionaryList` 可以創建接受字典輸入的 exporter。
 
 `FromClassList<T>` 有兩個參數可以輸入：
 - `options` - 此參數讓您可以自定義匯出流程的邏輯，詳細的使用方式請參考(尚未編寫)。
@@ -51,9 +54,9 @@ using var excel = exporter.ToExcel(students);
 `ToExcel` 則可以輸入以下參數：
 - `sourceData` - 匯入資料來源。
 - `worksheetName` - 匯出時創建的工作表名稱。
-- `startCell` - 開始匯出的座標。
+- `startCell` - 開始匯出的座標(不填入則為最右上角)。
 
-> `ToExcel` 實際上是 `ToWorksheet` 的包裝，若您已經有想匯出的目標 worksheet，請考慮改用 `ToWorksheet`。
+> `ToExcel` 實際上是 `ToWorksheet` 的包裝，若您已經有想匯出的目標 excel 實例，請考慮改用 `ToWorksheet`。
 
 ## 匯入
 以下的範例展示了如何從 worksheet 匯入為 List<Student>：
