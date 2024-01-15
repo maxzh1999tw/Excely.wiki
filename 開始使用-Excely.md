@@ -89,11 +89,11 @@ var importResult = importer.ToClassList<Student>(worksheet);
 `options` 參數接受一個 `ClassListTableFactoryOptions<T>` 型別的物件，
 
 以下是 `ClassListTableFactoryOptions<T>` 可以設定的幾個 Property：
-- WithSchema: 決定匯出時是否帶有表頭。
-- PropertyShowPolicy: 決定 Property 是否應作為欄位匯出。
-- PropertyNamePolicy: 決定 Property 作為欄位時的名稱。
-- PropertyOrderPolicy: 決定 Property 作為欄位時的順序。
-- CustomValuePolicy: 決定資料寫入欄位時的值。
+- `WithSchema`: 決定匯出時是否帶有表頭。
+- `PropertyShowPolicy`: 決定 Property 是否應作為欄位匯出。
+- `PropertyNamePolicy`: 決定 Property 作為欄位時的名稱。
+- `PropertyOrderPolicy`: 決定 Property 作為欄位時的順序。
+- `CustomValuePolicy`: 決定資料寫入欄位時的值。
 
 此處我們先展示以 `CustomValuePolicy` 來使 `Student.Birthday` 以字串形式(yyyy-mm-dd)匯出的寫法：
 ```C#
@@ -130,13 +130,13 @@ using var excel = exporter.ToExcel(students);
 其接受一個 `ClassListTableConverterOptions<T>` 型別的物件。
 
 以下是 `ClassListTableConverterOptions<T>` 可以設定的幾個 Property：
-- WithSchema: 匯入的 Table 是否含有表頭。
-- ThrowWhenError: 當轉換發生錯誤時是否立刻擲出異常。
-- EnableAutoTypeConversion: 當寫入的值與目標型別不同時，是否自動嘗試轉換。
-- PropertyNamePolicy: 當 `WithSchema` 為 `true` 時，決定 Property 作為欄位時的名稱。
-- PropertyIndexPolicy: 當 `WithSchema` 為 `false` 時，取得 Property 出現在表頭時的位置。
-- PropertyValueSettingPolicy: 決定將值寫入至 Property 時應寫入的值。
-- ErrorHandlingPolicy: 將值輸入進物件發生錯誤時，決定錯誤處理方式。
+- `WithSchema`: 匯入的 Table 是否含有表頭。
+- `ThrowWhenError`: 當轉換發生錯誤時是否立刻擲出異常。
+- `EnableAutoTypeConversion`: 當寫入的值與目標型別不同時，是否自動嘗試轉換。
+- `PropertyNamePolicy`: 當 `WithSchema` 為 `true` 時，決定 Property 作為欄位時的名稱。
+- `PropertyIndexPolicy`: 當 `WithSchema` 為 `false` 時，取得 Property 出現在表頭時的位置。
+- `PropertyValueSettingPolicy`: 決定將值寫入至 Property 時應寫入的值。
+- `ErrorHandlingPolicy`: 將值輸入進物件發生錯誤時，決定錯誤處理方式。
 
 為了使 yyyy-MM-dd 形式的字串轉換回 DateTime 形式，
 我們需要設定 `PropertyValueSettingPolicy` 如下：
@@ -185,10 +185,10 @@ var importResult = importer.ToClassList<Student>(worksheet, options: importOptio
 這裡我們以美化 Excel 來舉例。
 
 `EPPlus.LGPL` 依賴版本中目前有以下 Shader 可供選擇：
-- CellFittingShader: 欄位大小自適應
-- SchemaFilterShader: 啟用表頭篩選
-- TableThemeShader: 表格色彩美化
-- ErrorMarkShader: 在指定欄位標註備註，並使其文字色彩為紅色
+- `CellFittingShader`: 欄位大小自適應
+- `SchemaFilterShader`: 啟用表頭篩選
+- `TableThemeShader`: 表格色彩美化
+- `ErrorMarkShader`: 在指定欄位標註備註，並使其文字色彩為紅色
 > 更多支援的 Shader 請參考(尚未編寫)
 
 所有 Shader 的基本使用方式都相同，只需要建立實例，並呼叫 `Excute` 函式：
