@@ -49,7 +49,7 @@ using var excel = exporter.ToExcel(students);
 
 `FromClassList<T>` 有兩個參數可以輸入：
 - `options` - 此參數讓您可以自定義匯出流程的邏輯，詳細的使用方式請參考(尚未編寫)。
-- `shaders` - 此參數讓您在匯出後，能使用 shader 來依序調整匯出結果。關於 shader 的用法，請參考(尚未編寫)。
+- `shaders` - 此參數讓您在匯出後，能使用 shader 來依序調整匯出結果。關於 shader 的用法，請參考[美化匯出結果](#美化匯出結果)。
 
 `ToExcel` 則可以輸入以下參數：
 - `sourceData` - 匯入資料來源。
@@ -175,3 +175,44 @@ var importResult = importer.ToClassList<Student>(worksheet, options: importOptio
 
 > `ClassListTableConverterOptions` 的其他自定義參數使用方式請參考(尚未編寫)。
 
+# 美化匯出結果
+目前為止，我們匯出的 Excel 都沒有做任何外觀上的調整。
+為了增強使用者體驗，你可能會想為匯出資料加上主題色彩、表頭篩選或自適應欄位寬度等等，
+這時你可以使用 Shader 功能來輕鬆完成設定。
+
+根據不同的匯出目標(如Excel、CSV)以及不同的版本依賴，可能會有不同的可用 Shader，
+這裡我們以美化 Excel 來舉例。
+
+`EPPlus.LGPL` 依賴版本中目前有以下 Shader 可供選擇：
+- CellFittingShader: 欄位大小自適應
+- SchemaFilterShader: 啟用表頭篩選
+- TableThemeShader: 表格色彩美化
+- ErrorMarkShader: 在指定欄位標註備註，並使其文字色彩為紅色
+> 更多支援的 Shader 請參考(尚未編寫)
+
+所有 Shader 的基本使用方式都相同，只需要建立實例，並呼叫 `Excute` 函式：
+```C#
+// 延續匯出範例...
+using var excel = exporter.ToExcel(students);
+var worksheet = excel.Workbook.Worksheets.First();
+
+// 建立 Shader
+var cellFittingShader = new CellFittingShader();
+// 執行 Shader
+cellFittingShader.Excute(worksheet);
+```
+
+除了這種使用方式，也可以使用 `FromClassList<T>` 的 shaders 參數，
+一次傳入一整組 Shader，並在匯出後自動執行：
+```C#
+// 以匯出範例做修改...
+
+// 建立匯出 List<Student> 的 exporter
+var exporter = ExcelyExporter.FromClassList<Student>(
+    options: exportOptions,
+    shaders: new IShader[]
+    {
+        new CellFittingShader(),
+        new SchemaFilterShader(),
+    });
+```
