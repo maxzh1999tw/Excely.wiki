@@ -84,7 +84,7 @@ var importResult = importer.ToClassList<Student>(worksheet);
 
 # 自訂轉換邏輯
 ## 自訂匯出邏輯
-接續上面的例子，若我們想使 `Student.Birthday` 以字串形式(yyyy-mm-dd)匯出，
+接續上面的例子，若我們想使 `Student.Birthday` 以字串形式(yyyy-MM-dd)匯出，
 則需要使用 `FromClassList<T>` 的 `option` 參數，
 `options` 參數接受一個 `ClassListTableFactoryOptions<T>` 型別的物件，
 
@@ -95,7 +95,7 @@ var importResult = importer.ToClassList<Student>(worksheet);
 - `PropertyOrderPolicy`: 決定 Property 作為欄位時的順序。
 - `CustomValuePolicy`: 決定資料寫入欄位時的值。
 
-此處我們先展示以 `CustomValuePolicy` 來使 `Student.Birthday` 以字串形式(yyyy-mm-dd)匯出的寫法：
+此處我們先展示以 `CustomValuePolicy` 來使 `Student.Birthday` 以字串形式(yyyy-MM-dd)匯出的寫法：
 ```C#
 // 延續前一章節的匯出範例...
 
