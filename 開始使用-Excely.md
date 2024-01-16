@@ -101,7 +101,7 @@ var exportOptions = new ClassListTableFactoryOptions<Student>
     CustomValuePolicy = (property, obj) => property.Name switch
     {
         nameof(Student.Birthday) => obj.Birthday?.ToString("yyyy-MM-dd"),
-        _ => property.GetValue(obj)
+        _ => ClassListTableFactoryOptions<Student>.DefaultCustomValuePolicy(property, obj)
     }
 };
 
@@ -116,7 +116,14 @@ using var excel = exporter.ToExcel(students);
 其第一個參數代表當前正在處理的 Property，
 第二個參數為當前正在處理的來源物件(要匯出的物件)。
 在上面的範例中，我們設定了將資料寫入至 Excel 欄位時的轉換邏輯，
-當處理 `Student.Birthday` 欄位時，將寫入的值改為 yyyy-MM-dd 形式的字串，其餘欄位則維持原值。
+當處理 `Student.Birthday` 欄位時，將寫入的值改為 yyyy-MM-dd 形式的字串，
+其餘欄位則呼叫 `ClassListTableFactoryOptions<Student>` 定義的 `DefaultCustomValuePolicy(property, obj)`，
+以預設處理方式來處理。
+
+> `ClassListTableFactoryOptions<Student>.DefaultCustomValuePolicy(property, obj)`
+> 其實就是 `property.GetValue(obj)`，
+> 若您很清楚知道預設行為，也可以採取此種方式，使程式碼更為直觀。
+> 更多預設行為的資訊，請參考(尚未編寫)。
 
 > `ClassListTableFactoryOptions` 的其他自定義參數使用方式請參考(尚未編寫)。
 
@@ -145,7 +152,7 @@ var importOptions = new ClassListTableConverterOptions<Student>
     PropertyValueSettingPolicy = (property, originalValue) => property.Name switch
     {
         nameof(Student.Birthday) => originalValue != null ? DateTime.Parse(originalValue.ToString()) : null,
-        _ => originalValue
+        _ => ClassListTableConverterOptions<Student>.DefaultPropertyValueSettingPolicy(property, originalValue)
     }
 };
 
@@ -160,7 +167,12 @@ var importResult = importer.ToClassList<Student>(worksheet, options: importOptio
 其第一個參數代表當前正在處理的 Property，
 第二個參數為從資料來源讀取到的值。
 在上面的範例中，我們設定了讀取 Excel 內容時的轉換邏輯，
-當處理 `Student.Birthday` 欄位時，將讀取到的 yyyy-MM-dd 形式字串轉換為 DateTime，其餘欄位則維持原值。
+當處理 `Student.Birthday` 欄位時，將讀取到的 yyyy-MM-dd 形式字串轉換為 DateTime，其餘欄位則呼叫預設處理方式。
+
+> `ClassListTableConverterOptions<Student>.DefaultPropertyValueSettingPolicy(property, originalValue)`
+> 其實就是回傳 `originalValue`，
+> 若您很清楚知道預設行為，也可以採取此種方式，使程式碼更為直觀。
+> 更多預設行為的資訊，請參考(尚未編寫)。
 
 順帶再介紹 `ClassListTableConverterOptions` 另一個參數 `EnableAutoTypeConversion`，
 當此參數為 `true` 時，會自動嘗試將來源值轉型為目標型別，
