@@ -22,6 +22,31 @@ dotnet add package Excely.ClosedXML
 
 ## 匯出
 以下的範例展示了如何從 List<T> 匯出為 Excel：
+
+首先是本次做為示範類別的 `Student` 類別，其定義如下：
+```C#
+class Student
+{
+    public int Id { get; set; }
+
+    public string Name { get; set; } = null!;
+
+    public DateTime? Birthday { get; set; }
+
+    public Student(int id, string name, DateTime? birthday)
+    {
+        Id = id;
+        Name = name;
+        Birthday = birthday;
+    }
+
+    public Student() { }
+}
+```
+
+接下來的範例中，我們的目標就是將 `List<Student>` 匯出為 Excel 在匯入回來。
+我們接著看下去：
+
 ```C#
 // 創建物件列表
 var students = new List<Student>()
